@@ -1,13 +1,10 @@
-#!/bin/bash
+# !/bin/bash
+# Script de lancement du pipeline ETL
 set -e
-
-echo " Attente de MySQL..."
+echo "Attente de la base de donnees ... "
 ./scripts/wait-for-db.sh
-
-echo " Création des tables..."
-mysql -h"$DB_HOST" -u"$DB_USER" -p"$DB_PASSWORD"--ship-ssl "$DB_NAME" < scripts/init-db.sql
-
-echo " Lancement du pipeline ETL..."
+echo " Initialisation des tables ... "
+mysql -h"$DB_HOST" -u"$DB_USER" -p"$DB_PASSWORD" --skip_ssl "$DB_NAME" <scripts/init-db.sql
+echo "Execution du pipeline ETL ..."
 python -m src.main
-
-echo " Génération du rapport terminée !"
+echo " Termine ! "

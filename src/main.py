@@ -1,9 +1,10 @@
-from extract import extract
-from transform import transform_players, transform_scores
-from load import load_players, load_scores
-from report import generate_report
+from src.extract import extract
+from src.transform import transform_players, transform_scores
+from src.load import load_players, load_scores
+from src.report import generate_report
 
 def main():
+    print("Début de l'extraction...")
     # Players
     players_df = extract("data/raw/Players.csv")
     players_clean = transform_players(players_df)
@@ -16,6 +17,7 @@ def main():
     load_scores(scores_clean)
 
     # Report
+    print("Génération du rapport...")
     generate_report()
 
 if __name__ == "__main__":

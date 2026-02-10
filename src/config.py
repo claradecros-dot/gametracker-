@@ -1,7 +1,11 @@
+""" Configuration du projet ETL . """
 import os
 
-class Config:
-    DB_HOST = os.getenv("DB_HOST", "db")
-    DB_USER = os.getenv("DB_USER", "user")
-    DB_PASSWORD = os.getenv("DB_PASSWORD", "password")
-    DB_NAME = os.getenv("DB_NAME", "gametracker")
+class Config :
+    """ Configuration centralisee via variables d'environnement . """
+    DB_HOST = os.environ.get('DB_HOST','localhost')
+    DB_PORT = int(os.environ.get('DB_PORT',3306))
+    DB_NAME = os.environ.get('DB_NAME','etl_db')
+    DB_USER = os.environ.get('DB_USER','root')
+    DB_PASSWORD = os.environ.get('DB_PASSWORD','root')
+    DATA_DIR = os.environ.get(' DATA_DIR ', '/app/data/raw')
